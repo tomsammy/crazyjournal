@@ -59,6 +59,8 @@ It's about us.
 
 **How many times have you supported what you knew was wrong simply because doing what was right would cost you something?**
 
+This moral cowardice mirrors the spiritual convenience explored in [Stop Promising People Heaven While Helping to Make Their Lives Hell on Earth](/journals/stop-promising-people-heaven-while-helping-to-make-their-lives-hell-on-earth)—professing devotion while remaining comfortably indifferent to injustice right before our eyes.
+
 ### Why have we become so good at preaching a Jesus whose way of life we are unwilling to follow?
 
 **What if the greatest failure of modern Christianity isn't that we don't preach Jesus enough, but that we have become very good at preaching a Jesus whose way of life we are unwilling to follow?**

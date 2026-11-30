@@ -1,6 +1,7 @@
----
+﻿---
 thumbnail: "/images/journals/shattered-certainty.png"
 title: "UNCERTAINTY — The Brutal Truth About Living in a World That Owes You No Guarantees"
+description: "The brutal truth about living in a world that owes you no guarantees—and why effort is not a purchase order for outcomes."
 aliases:
   - The Illusion of Control
   - The Price of Being Alive
@@ -192,7 +193,7 @@ None of that guarantees success.
 
 Reality does not calculate how much emotional energy you have invested before determining what happens.
 
-The market does not know that the money you lost was supposed to pay your rent.
+The market does not know that the money you lost was supposed to pay your rent. (As I explored in [Trading Is Gambling: Charts Make It Look Intelligent](/journals/trading-is-gambling-charts-make-it-look-intelligent), when a winning trade makes luck feel like skill, we easily mistake probability for personal control).
 
 A business does not become profitable because you sacrificed your weekends.
 

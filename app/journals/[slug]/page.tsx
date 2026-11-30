@@ -1,4 +1,5 @@
 import { getAllJournals, getJournalBySlug } from "@/lib/journals";
+import { getReadNextForSlug, getEditorPromptForSlug } from "@/lib/editorial-connections";
 import { notFound } from "next/navigation";
 import JournalReaderClient from "@/components/JournalReaderClient";
 
@@ -66,5 +67,26 @@ export default function JournalPage({ params }: Props) {
     notFound();
   }
 
-  return <JournalReaderClient journal={journal} />;
+  const readNextConfig = getReadNextForSlug(params.slug);
+  const readNextJournal = readNextConfig
+    ? getAllJournals().find((j) => j.slug === readNextConfig.targetSlug)
+    : null;
+
+  const readNext =
+    readNextJournal && readNextConfig
+      ? {
+          ...readNextJournal,
+          invitation: readNextConfig.invitation,
+        }
+      : null;
+
+  const editorPrompt = getEditorPromptForSlug(params.slug);
+
+  return (
+    <JournalReaderClient
+      journal={journal}
+      readNext={readNext}
+      editorPrompt={editorPrompt}
+    />
+  );
 }

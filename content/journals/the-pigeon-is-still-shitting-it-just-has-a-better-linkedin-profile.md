@@ -1,8 +1,9 @@
 ---
 thumbnail: "/images/journals/pigeon-linkedin.jpg"
 title: "THE PIGEON IS STILL SHITTING. IT JUST HAS A BETTER LINKEDIN PROFILE."
-description: "The uncomfortable truth about personal branding, corporate nonsense and our obsession with sounding more important than we actually are."
+description: "What LinkedIn personal branding hides about the work we actually do."
 aliases:
+  - What LinkedIn personal branding hides about the work we actually do
   - The Pigeon and the Personal Brand
   - Sounding Important vs Being Competent
   - Corporate Vocabulary vs Actual Substance
@@ -23,7 +24,7 @@ status: published
 
 # THE PIGEON IS STILL SHITTING. IT JUST HAS A BETTER LINKEDIN PROFILE.
 
-*The uncomfortable truth about personal branding, corporate nonsense and our obsession with sounding more important than we actually are.*
+*What LinkedIn personal branding hides about the work we actually do.*
 
 **The Crazy Journal | November 2026**
 
@@ -224,6 +225,8 @@ And that should worry us.
 Here's something I wish more professionals would consider.
 
 **What happens when we remove all the impressive words from your profile?**
+
+If your job title disappeared tomorrow, what part of your professional identity would survive it? As I examined in [You Helped Build the Company. The Company Can Still Decide It Doesn't Need You](/journals/you-helped-build-the-company-the-company-can-still-decide-it-doesnt-need-you), corporate prestige is rented, not owned—and loyalty to a badge cannot protect you when organizational priorities shift.
 
 What's left?
 

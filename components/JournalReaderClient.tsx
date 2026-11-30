@@ -31,8 +31,21 @@ import {
 import { JournalFull, JournalSection } from "@/lib/journals";
 import { AUTHOR_DETAILS } from "@/lib/author";
 
+export interface ReadNextData {
+  slug: string;
+  title: string;
+  subtitle?: string;
+  excerpt?: string;
+  thumbnail?: string;
+  readingTime?: string;
+  created?: string;
+  invitation: string;
+}
+
 interface Props {
   journal: JournalFull;
+  readNext?: ReadNextData | null;
+  editorPrompt?: string;
 }
 
 interface SparResult {
@@ -176,11 +189,19 @@ function getBestVoice(availableVoices: SpeechSynthesisVoice[]): SpeechSynthesisV
   return availableVoices.find((v) => v.lang.startsWith("en")) || availableVoices[0] || null;
 }
 
-export default function JournalReaderClient({ journal }: Props) {
+export default function JournalReaderClient({ journal, readNext, editorPrompt }: Props) {
   const [activeSection, setActiveSection] = useState<string>("");
   const [readingProgress, setReadingProgress] = useState(0);
   const [fontSerif, setFontSerif] = useState(false);
   const [copiedQuote, setCopiedQuote] = useState<string | null>(null);
+
+  // Letter to Editor state
+  const [editorLetter, setEditorLetter] = useState("");
+  const [editorName, setEditorName] = useState("");
+  const [editorEmail, setEditorEmail] = useState("");
+  const [submittingLetter, setSubmittingLetter] = useState(false);
+  const [letterSubmitted, setLetterSubmitted] = useState(false);
+  const [letterError, setLetterError] = useState("");
 
   // Audio Narrator State
   const [isPlaying, setIsPlaying] = useState(false);
@@ -619,6 +640,40 @@ export default function JournalReaderClient({ journal }: Props) {
     }, 500);
   }
 
+  async function handleSubmitLetter(e: React.FormEvent) {
+    e.preventDefault();
+    if (!editorLetter.trim() || editorLetter.trim().length < 5) {
+      setLetterError("Please write at least a sentence before sending.");
+      return;
+    }
+    setSubmittingLetter(true);
+    setLetterError("");
+    try {
+      const res = await fetch("/api/letters", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          essaySlug: journal.slug,
+          essayTitle: journal.title,
+          letter: editorLetter.trim(),
+          senderName: editorName.trim() || undefined,
+          senderEmail: editorEmail.trim() || undefined,
+          allowPublish: true,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to submit letter");
+      }
+      setLetterSubmitted(true);
+      setEditorLetter("");
+    } catch (err: any) {
+      setLetterError(err.message || "Something went wrong. Please try again.");
+    } finally {
+      setSubmittingLetter(false);
+    }
+  }
+
   return (
     <div className="min-h-screen bg-[#f8fafc] text-brand-primary pb-24">
       {/* Top Reading Progress Bar */}
@@ -767,7 +822,7 @@ export default function JournalReaderClient({ journal }: Props) {
             </button>
 
             <a
-              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(typeof window !== "undefined" ? window.location.href : "https://crazyjournal.ng")}`}
+              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://crazyjournal.ng/journals/${journal.slug}`)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-blue-200 bg-blue-50/70 text-xs font-heading font-semibold text-[#0077b5] hover:bg-blue-100 transition-colors shadow-sm"
@@ -1040,6 +1095,149 @@ export default function JournalReaderClient({ journal }: Props) {
             ))}
           </article>
 
+          {/* Handpicked Read Next Editorial Recommendation */}
+          {readNext && (
+            <div className="mt-14 pt-8 border-t border-gray-200">
+              <div className="group block relative rounded-2xl bg-gradient-to-br from-[#060D1F] via-[#091538] to-[#0E1E4A] border border-white/15 p-6 sm:p-8 text-white shadow-xl overflow-hidden transition-all hover:border-nqq-coral/40">
+                {/* Ambient glow in corner */}
+                <div className="absolute top-0 right-0 -mt-10 -mr-10 w-48 h-48 rounded-full bg-nqq-coral/15 blur-3xl pointer-events-none" />
+
+                <div className="relative z-10 space-y-4">
+                  <div className="flex items-center justify-between gap-3 flex-wrap">
+                    <span className="px-2.5 py-1 rounded bg-[#F05438] text-white font-heading font-extrabold text-[10px] sm:text-xs uppercase tracking-widest shadow-md">
+                      Read Next • Editorial Recommendation
+                    </span>
+                    {readNext.readingTime && (
+                      <span className="text-xs text-slate-300 font-mono">
+                        {readNext.readingTime}
+                      </span>
+                    )}
+                  </div>
+
+                  <div>
+                    <Link
+                      href={`/journals/${readNext.slug}`}
+                      className="block text-2xl sm:text-3xl font-heading font-extrabold tracking-tight text-white leading-snug group-hover:text-nqq-coral transition-colors"
+                    >
+                      {readNext.title}
+                    </Link>
+                  </div>
+
+                  {/* Curated Invitation / Thought Bridge */}
+                  <div className="p-4 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-sm sm:text-base leading-relaxed font-sans">
+                    <span className="text-nqq-coral font-heading font-bold text-xs uppercase tracking-wider block mb-1">
+                      Why this follows:
+                    </span>
+                    <p className="italic font-serif text-slate-100">
+                      &ldquo;{readNext.invitation}&rdquo;
+                    </p>
+                  </div>
+
+                  <div className="pt-2 flex items-center justify-between flex-wrap gap-4">
+                    <span className="text-xs text-slate-400 font-sans">
+                      Next in the intellectual thread
+                    </span>
+
+                    <Link
+                      href={`/journals/${readNext.slug}`}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-nqq-coral hover:bg-[#d9442b] text-white text-xs sm:text-sm font-heading font-bold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5"
+                    >
+                      <span>Read This Essay</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Write to the Editor Block */}
+          <div className="mt-12 rounded-2xl border border-gray-200 bg-gradient-to-br from-orange-50/40 via-white to-blue-50/30 p-6 sm:p-8 shadow-sm">
+            <div className="flex items-center gap-2 text-xs font-heading font-bold uppercase tracking-widest text-nqq-coral mb-2">
+              <Mail className="w-4 h-4 text-nqq-coral" />
+              <span>Reader Correspondence • The Crazy Journal</span>
+            </div>
+
+            <h3 className="text-xl sm:text-2xl font-extrabold text-nqq-blue font-heading mb-2">
+              Write to the Editor
+            </h3>
+
+            {/* Essay-Specific Provocation Question */}
+            <div className="p-4 my-4 rounded-xl bg-blue-50/70 border-l-4 border-nqq-blue text-nqq-blue font-heading font-bold text-sm sm:text-base leading-relaxed">
+              <span>{editorPrompt || "What part of this essay provoked pushback, resonated with your experience, or challenged what you previously assumed?"}</span>
+            </div>
+
+            {letterSubmitted ? (
+              <div className="p-6 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2">
+                <div className="flex items-center gap-2 font-heading font-bold text-sm text-emerald-800">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                  <span>Letter Delivered Directly to the Editor</span>
+                </div>
+                <p className="text-xs sm:text-sm text-emerald-700 leading-relaxed">
+                  Thank you for writing. Your response to <em>&ldquo;{journal.title}&rdquo;</em> has been delivered to Adebayo Samuel Tomori&apos;s private desk. Every thoughtful reflection is read with care.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setLetterSubmitted(false)}
+                  className="mt-2 text-xs font-heading font-semibold text-emerald-800 hover:underline"
+                >
+                  Write another note →
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmitLetter} className="space-y-4 mt-4">
+                <div>
+                  <textarea
+                    value={editorLetter}
+                    onChange={(e) => setEditorLetter(e.target.value)}
+                    placeholder="Write your note to Samuel. Disagree with a premise, share your personal evidence, or answer the question above..."
+                    rows={4}
+                    required
+                    className="w-full rounded-xl bg-white border border-gray-300 p-4 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-nqq-coral focus:ring-2 focus:ring-nqq-coral/20 transition-all font-sans resize-none shadow-inner"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    value={editorName}
+                    onChange={(e) => setEditorName(e.target.value)}
+                    placeholder="Your name or initials (optional)"
+                    className="w-full rounded-lg bg-white border border-gray-300 px-3.5 py-2.5 text-xs sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-nqq-coral focus:ring-1 focus:ring-nqq-coral shadow-sm"
+                  />
+                  <input
+                    type="email"
+                    value={editorEmail}
+                    onChange={(e) => setEditorEmail(e.target.value)}
+                    placeholder="Your email (optional — for a reply)"
+                    className="w-full rounded-lg bg-white border border-gray-300 px-3.5 py-2.5 text-xs sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-nqq-coral focus:ring-1 focus:ring-nqq-coral shadow-sm"
+                  />
+                </div>
+
+                {letterError && (
+                  <p className="text-xs text-red-600 font-medium">
+                    {letterError}
+                  </p>
+                )}
+
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                  <p className="text-[11px] text-gray-500 leading-normal max-w-md">
+                    Delivered directly to founding editor Adebayo Samuel Tomori. Letters are confidential and will never be published without separate, explicit permission.
+                  </p>
+
+                  <button
+                    type="submit"
+                    disabled={submittingLetter || !editorLetter.trim()}
+                    className="px-6 py-2.5 rounded-lg bg-brand-primary hover:bg-slate-900 disabled:opacity-50 text-white text-xs sm:text-sm font-heading font-bold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 self-start sm:self-auto"
+                  >
+                    <span>{submittingLetter ? "Delivering Note..." : "Send to the Editor"}</span>
+                    <Mail className="w-4 h-4 text-brand-accent" />
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+
           {/* Author Profile Bio Card */}
           <div className="mt-16 pt-10 border-t border-gray-200">
             <div className="rounded-2xl border border-gray-200 bg-gradient-to-br from-slate-50 via-white to-orange-50/30 p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-center md:items-start gap-6 text-left">
@@ -1201,13 +1399,24 @@ export default function JournalReaderClient({ journal }: Props) {
               <span>Print Essay</span>
             </button>
 
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-nqq-blue hover:bg-blue-900 text-white text-sm font-heading font-bold shadow-md transition-all"
-            >
-              <span>Explore More Issues</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              {readNext && (
+                <Link
+                  href={`/journals/${readNext.slug}`}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-nqq-coral hover:bg-[#d9442b] text-white text-xs sm:text-sm font-heading font-bold shadow-md transition-all group/next"
+                >
+                  <span>Read Next: {readNext.title.split("—")[0].split(":")[0].trim()}</span>
+                  <ArrowRight className="w-4 h-4 group-hover/next:translate-x-1 transition-transform" />
+                </Link>
+              )}
+
+              <Link
+                href="/"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 text-xs sm:text-sm font-heading font-bold shadow-sm transition-all"
+              >
+                <span>All Issues</span>
+              </Link>
+            </div>
           </div>
         </div>
       </div>
