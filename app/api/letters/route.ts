@@ -40,7 +40,18 @@ export async function POST(req: NextRequest) {
       userAgent: req.headers.get("user-agent") || undefined,
     };
 
-    // Safely write to persistent storage
+    // Safely write to local persistent storage (writable environments / local dev)
+    if (process.env.NETLIFY === "true" || process.env.VERCEL === "1") {
+      return NextResponse.json(
+        {
+          fallbackMailto: true,
+          error:
+            "Direct web form delivery is awaiting Netlify Form Detection. You can send your pre-filled note directly by email below.",
+        },
+        { status: 503 }
+      );
+    }
+
     let existingLetters: LetterSubmission[] = [];
     try {
       if (fs.existsSync(LETTERS_FILE)) {
@@ -51,8 +62,22 @@ export async function POST(req: NextRequest) {
       existingLetters = [];
     }
 
-    existingLetters.unshift(submission);
-    fs.writeFileSync(LETTERS_FILE, JSON.stringify(existingLetters, null, 2), "utf8");
+    try {
+      existingLetters.unshift(submission);
+      fs.writeFileSync(LETTERS_FILE, JSON.stringify(existingLetters, null, 2), "utf8");
+    } catch (fsErr: any) {
+      if (fsErr?.code === "EROFS" || fsErr?.code === "EACCES" || fsErr?.code === "EPERM") {
+        return NextResponse.json(
+          {
+            fallbackMailto: true,
+            error:
+              "Direct web form delivery is currently unavailable. Please use the email button below to send your pre-filled note directly.",
+          },
+          { status: 503 }
+        );
+      }
+      throw fsErr;
+    }
 
     return NextResponse.json({
       success: true,

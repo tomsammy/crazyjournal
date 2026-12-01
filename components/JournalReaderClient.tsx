@@ -202,6 +202,7 @@ export default function JournalReaderClient({ journal, readNext, editorPrompt }:
   const [submittingLetter, setSubmittingLetter] = useState(false);
   const [letterSubmitted, setLetterSubmitted] = useState(false);
   const [letterError, setLetterError] = useState("");
+  const [letterFallbackMailto, setLetterFallbackMailto] = useState(false);
 
   // Audio Narrator State
   const [isPlaying, setIsPlaying] = useState(false);
@@ -640,7 +641,7 @@ export default function JournalReaderClient({ journal, readNext, editorPrompt }:
     }, 500);
   }
 
-  async function handleSubmitLetter(e: React.FormEvent) {
+  async function handleSubmitLetter(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!editorLetter.trim() || editorLetter.trim().length < 5) {
       setLetterError("Please write at least a sentence before sending.");
@@ -648,7 +649,33 @@ export default function JournalReaderClient({ journal, readNext, editorPrompt }:
     }
     setSubmittingLetter(true);
     setLetterError("");
+    setLetterFallbackMailto(false);
+
     try {
+      // 1. Primary production path: Netlify Forms via static skeleton (/__forms.html)
+      const params = new URLSearchParams();
+      params.append("form-name", "editor-letters");
+      params.append("subject", `Reader Letter: ${journal.title}`);
+      params.append("bot-field", "");
+      params.append("essayTitle", journal.title);
+      params.append("essaySlug", journal.slug);
+      params.append("name", editorName.trim() || "Anonymous Reader");
+      params.append("email", editorEmail.trim());
+      params.append("letter", editorLetter.trim());
+
+      const netlifyRes = await fetch("/__forms.html", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: params.toString(),
+      });
+
+      if (netlifyRes.ok) {
+        setLetterSubmitted(true);
+        setEditorLetter("");
+        return;
+      }
+
+      // 2. Fallback path: local writable server (/api/letters)
       const res = await fetch("/api/letters", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -658,11 +685,14 @@ export default function JournalReaderClient({ journal, readNext, editorPrompt }:
           letter: editorLetter.trim(),
           senderName: editorName.trim() || undefined,
           senderEmail: editorEmail.trim() || undefined,
-          allowPublish: true,
+          allowPublish: false,
         }),
       });
       const data = await res.json();
       if (!res.ok) {
+        if (data?.fallbackMailto) {
+          setLetterFallbackMailto(true);
+        }
         throw new Error(data.error || "Failed to submit letter");
       }
       setLetterSubmitted(true);
@@ -1185,9 +1215,31 @@ export default function JournalReaderClient({ journal, readNext, editorPrompt }:
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmitLetter} className="space-y-4 mt-4">
+              <form
+                name="editor-letters"
+                method="POST"
+                data-netlify="true"
+                netlify-honeypot="bot-field"
+                onSubmit={handleSubmitLetter}
+                className="space-y-4 mt-4"
+              >
+                <input type="hidden" name="form-name" value="editor-letters" />
+                <input
+                  type="hidden"
+                  name="subject"
+                  value={`Reader Letter: ${journal.title}`}
+                />
+                <input type="hidden" name="essayTitle" value={journal.title} />
+                <input type="hidden" name="essaySlug" value={journal.slug} />
+                <p className="hidden">
+                  <label>
+                    Don&apos;t fill this out if you&apos;re human: <input name="bot-field" />
+                  </label>
+                </p>
+
                 <div>
                   <textarea
+                    name="letter"
                     value={editorLetter}
                     onChange={(e) => setEditorLetter(e.target.value)}
                     placeholder="Write your note to Samuel. Disagree with a premise, share your personal evidence, or answer the question above..."
@@ -1200,6 +1252,7 @@ export default function JournalReaderClient({ journal, readNext, editorPrompt }:
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input
                     type="text"
+                    name="name"
                     value={editorName}
                     onChange={(e) => setEditorName(e.target.value)}
                     placeholder="Your name or initials (optional)"
@@ -1207,6 +1260,7 @@ export default function JournalReaderClient({ journal, readNext, editorPrompt }:
                   />
                   <input
                     type="email"
+                    name="email"
                     value={editorEmail}
                     onChange={(e) => setEditorEmail(e.target.value)}
                     placeholder="Your email (optional — for a reply)"
@@ -1215,9 +1269,30 @@ export default function JournalReaderClient({ journal, readNext, editorPrompt }:
                 </div>
 
                 {letterError && (
-                  <p className="text-xs text-red-600 font-medium">
-                    {letterError}
-                  </p>
+                  <div className="rounded-xl bg-amber-50 border border-amber-200 p-3.5 space-y-2.5">
+                    <p className="text-xs text-amber-900 font-medium">
+                      {letterError}
+                    </p>
+                    {letterFallbackMailto && (
+                      <a
+                        href={`mailto:${AUTHOR_DETAILS.email}?subject=${encodeURIComponent(
+                          `Reader Letter: ${journal.title}`
+                        )}&body=${encodeURIComponent(
+                          `Essay: ${journal.title}\nFrom: ${
+                            editorName.trim() || "Anonymous Reader"
+                          }${
+                            editorEmail.trim()
+                              ? ` (${editorEmail.trim()})`
+                              : ""
+                          }\n\n${editorLetter.trim()}`
+                        )}`}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-nqq-coral hover:bg-[#d9442b] text-white text-xs font-heading font-bold shadow-sm transition-colors"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>Send via Your Email App</span>
+                      </a>
+                    )}
+                  </div>
                 )}
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
