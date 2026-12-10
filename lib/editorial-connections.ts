@@ -46,10 +46,16 @@ export const READ_NEXT_MAP: Record<string, ReadNextItem> = {
     invitation: "When does spiritual devotion stop being faith and start becoming an excuse not to think?",
   },
 
-  // 8. God Did Not Give You a Brain -> What Kind of Fool Declares War on Water
+  // 8. God Did Not Give You a Brain -> Public Victory Is a Lagging Indicator
   "god-did-not-give-you-a-brain-to-stop-using-it": {
-    targetSlug: "what-kind-of-fool-declares-war-on-the-water-he-drinks",
-    invitation: "How easily do we destroy the very sources of wisdom, relationships, and sustenance that kept us alive?",
+    targetSlug: "public-victory-is-a-lagging-indicator",
+    invitation: "If prayer is not a substitute for responsibility, what does genuine private fortification look like before crisis strikes?",
+  },
+
+  // 16. Public Victory Is a Lagging Indicator -> You Can Have Power and Still Be Weak
+  "public-victory-is-a-lagging-indicator": {
+    targetSlug: "you-can-have-power-and-still-be-weak",
+    invitation: "What separates the public aesthetic of power from quiet, unshakeable inner authority?",
   },
 
   // 9. What Kind of Fool Declares War on Water -> The Absalom Pattern
@@ -126,6 +132,8 @@ export const EDITOR_PROMPT_MAP: Record<string, string> = {
     "When was the last time political reality forced you to question your own side's righteousness?",
   "you-helped-build-the-company-the-company-can-still-decide-it-doesnt-need-you":
     "If your job title and company affiliation disappeared tomorrow morning, what part of your professional identity would survive it?",
+  "public-victory-is-a-lagging-indicator":
+    "When has a sudden crisis exposed a foundation you hadn't built in private—or revealed the quiet strength of a discipline you had been funding for years?",
 };
 
 export function getReadNextForSlug(currentSlug: string): ReadNextItem | null {

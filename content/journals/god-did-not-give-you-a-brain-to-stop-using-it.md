@@ -238,7 +238,7 @@ I am not saying prayer is useless.
 
 I believe in prayer.
 
-But **prayer should not become a respectable excuse for refusing to take responsibility.**
+But **prayer should not become a respectable excuse for refusing to take responsibility.** (As I explore further in [Public Victory Is a Lagging Indicator](/journals/public-victory-is-a-lagging-indicator), prayer is structural engineering built in private silence—not an emergency shortcut to bypass preparation.)
 
 You cannot pray away an incompetent management structure while deliberately refusing to fix it.
 

@@ -132,6 +132,7 @@ function getDefaultThumbnailForSlug(slug: string): string {
     "stop-promising-people-heaven-while-helping-to-make-their-lives-hell-on-earth": "/images/journals/heaven-and-hell.jpg",
     "we-are-still-releasing-barabbas-and-crucifying-jesus": "/images/journals/releasing-barabbas.jpg",
     "nvidia-lost-nearly-2-trillion-opportunity-in-disaster": "/images/journals/nvidia-opportunity.jpg",
+    "public-victory-is-a-lagging-indicator": "/images/journals/public-victory-lagging-indicator.jpg",
   };
   return map[slug] || "/images/journals/overthink.png";
 }
