@@ -47,7 +47,7 @@ We operate under the magical thinking that we can bypass intimacy and still extr
 
 But the universe, and the Creator of it, has never signed an agreement to validate your comfort or reward your shortcuts. You cannot expect a public display of His greatness if you have not endured the quiet, unglamorous discipline of private communion.
 
-When a crisis hits, you will reflexively call out to what you think you know. But if your voice has never echoed in the private chambers of prayer, why do you expect to command authority in the public arena?
+When a crisis hits, you will reflexively call out to what you think you know. But if your voice has never echoed in the private chambers of prayer, why do you expect to command authority in the public arena? (And if you want to flip this entire dog metaphor inside out, read [You Want God to Answer You in Public. When Last Did You Answer Him in Private?](/journals/you-want-god-to-answer-you-in-public-when-last-did-you-answer-him-in-private).)
 
 ## The Architecture of the Bunker
 

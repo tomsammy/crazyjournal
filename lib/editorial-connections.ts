@@ -52,10 +52,16 @@ export const READ_NEXT_MAP: Record<string, ReadNextItem> = {
     invitation: "If prayer is not a substitute for responsibility, what does genuine private fortification look like before crisis strikes?",
   },
 
-  // 16. Public Victory Is a Lagging Indicator -> You Can Have Power and Still Be Weak
+  // 16. Public Victory Is a Lagging Indicator -> Answer Him in Private
   "public-victory-is-a-lagging-indicator": {
-    targetSlug: "you-can-have-power-and-still-be-weak",
-    invitation: "What separates the public aesthetic of power from quiet, unshakeable inner authority?",
+    targetSlug: "you-want-god-to-answer-you-in-public-when-last-did-you-answer-him-in-private",
+    invitation: "Wait—in the story of the man and the big dog, what if we had God at the wrong end of the leash?",
+  },
+
+  // 17. Answer Him in Private -> Stop Promising People Heaven
+  "you-want-god-to-answer-you-in-public-when-last-did-you-answer-him-in-private": {
+    targetSlug: "stop-promising-people-heaven-while-helping-to-make-their-lives-hell-on-earth",
+    invitation: "What happens when public religious performance becomes louder than private obedience and compassion?",
   },
 
   // 9. What Kind of Fool Declares War on Water -> The Absalom Pattern
@@ -134,6 +140,8 @@ export const EDITOR_PROMPT_MAP: Record<string, string> = {
     "If your job title and company affiliation disappeared tomorrow morning, what part of your professional identity would survive it?",
   "public-victory-is-a-lagging-indicator":
     "When has a sudden crisis exposed a foundation you hadn't built in private—or revealed the quiet strength of a discipline you had been funding for years?",
+  "you-want-god-to-answer-you-in-public-when-last-did-you-answer-him-in-private":
+    "Suppose tonight God answers the prayer that has kept you on your knees for the last six months. Tomorrow morning, at the hour He's become accustomed to hearing your voice, what will the two of you talk about?",
 };
 
 export function getReadNextForSlug(currentSlug: string): ReadNextItem | null {

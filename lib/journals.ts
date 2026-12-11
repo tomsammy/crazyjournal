@@ -133,6 +133,7 @@ function getDefaultThumbnailForSlug(slug: string): string {
     "we-are-still-releasing-barabbas-and-crucifying-jesus": "/images/journals/releasing-barabbas.jpg",
     "nvidia-lost-nearly-2-trillion-opportunity-in-disaster": "/images/journals/nvidia-opportunity.jpg",
     "public-victory-is-a-lagging-indicator": "/images/journals/public-victory-lagging-indicator.jpg",
+    "you-want-god-to-answer-you-in-public-when-last-did-you-answer-him-in-private": "/images/journals/answer-in-private.jpg",
   };
   return map[slug] || "/images/journals/overthink.png";
 }
@@ -326,6 +327,7 @@ export function getJournalBySlug(slug: string): JournalFull | null {
         "VI": "braess-paradox",
         "VII": "physarum-polycephalum-subway",
       },
+      "you-want-god-to-answer-you-in-public-when-last-did-you-answer-him-in-private": {},
     };
 
     const anomalyMap = anomalyMapBySlug[slug] || {
