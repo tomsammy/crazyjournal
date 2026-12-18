@@ -58,10 +58,16 @@ export const READ_NEXT_MAP: Record<string, ReadNextItem> = {
     invitation: "Wait—in the story of the man and the big dog, what if we had God at the wrong end of the leash?",
   },
 
-  // 17. Answer Him in Private -> Stop Promising People Heaven
+  // 17. Answer Him in Private -> Come Home Empty-Handed
   "you-want-god-to-answer-you-in-public-when-last-did-you-answer-him-in-private": {
-    targetSlug: "stop-promising-people-heaven-while-helping-to-make-their-lives-hell-on-earth",
-    invitation: "What happens when public religious performance becomes louder than private obedience and compassion?",
+    targetSlug: "he-can-afford-the-transport-he-cant-afford-to-come-home-empty-handed",
+    invitation: "What happens when the pressure to perform a grand testimony makes a person too ashamed to come home for Christmas?",
+  },
+
+  // 18. Come Home Empty-Handed -> You Don't Want Freedom
+  "he-can-afford-the-transport-he-cant-afford-to-come-home-empty-handed": {
+    targetSlug: "you-dont-want-freedom-you-want-permission-to-be-yourself",
+    invitation: "How much of your life—and even your absence from home—is still being performed for other people's approval?",
   },
 
   // 9. What Kind of Fool Declares War on Water -> The Absalom Pattern
@@ -142,6 +148,8 @@ export const EDITOR_PROMPT_MAP: Record<string, string> = {
     "When has a sudden crisis exposed a foundation you hadn't built in private—or revealed the quiet strength of a discipline you had been funding for years?",
   "you-want-god-to-answer-you-in-public-when-last-did-you-answer-him-in-private":
     "Suppose tonight God answers the prayer that has kept you on your knees for the last six months. Tomorrow morning, at the hour He's become accustomed to hearing your voice, what will the two of you talk about?",
+  "he-can-afford-the-transport-he-cant-afford-to-come-home-empty-handed":
+    "Have you ever skipped coming home—or delayed a call—because you felt you didn't have enough to show for the year? Or who is waiting for you right now who simply needs you there?",
 };
 
 export function getReadNextForSlug(currentSlug: string): ReadNextItem | null {

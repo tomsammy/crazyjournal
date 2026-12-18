@@ -491,7 +491,7 @@ You might finally have an honest conversation you've been postponing.
 
 You might admit that a career you pursued for approval no longer reflects your interests.
 
-You might stop exaggerating your achievements to impress people who barely know you.
+You might stop exaggerating your achievements to impress people who barely know you—and stop staying away from home just because you can't afford a grand entrance (as I explored in [He Can Afford the Transport. He Can’t Afford to Come Home Empty-Handed](/journals/he-can-afford-the-transport-he-cant-afford-to-come-home-empty-handed)).
 
 You might refuse a responsibility you genuinely cannot manage instead of saying yes and quietly resenting everybody involved.
 

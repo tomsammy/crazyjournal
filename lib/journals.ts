@@ -134,6 +134,7 @@ function getDefaultThumbnailForSlug(slug: string): string {
     "nvidia-lost-nearly-2-trillion-opportunity-in-disaster": "/images/journals/nvidia-opportunity.jpg",
     "public-victory-is-a-lagging-indicator": "/images/journals/public-victory-lagging-indicator.jpg",
     "you-want-god-to-answer-you-in-public-when-last-did-you-answer-him-in-private": "/images/journals/answer-in-private.jpg",
+    "he-can-afford-the-transport-he-cant-afford-to-come-home-empty-handed": "/images/journals/come-home-empty-handed.jpg",
   };
   return map[slug] || "/images/journals/overthink.png";
 }
@@ -328,6 +329,7 @@ export function getJournalBySlug(slug: string): JournalFull | null {
         "VII": "physarum-polycephalum-subway",
       },
       "you-want-god-to-answer-you-in-public-when-last-did-you-answer-him-in-private": {},
+      "he-can-afford-the-transport-he-cant-afford-to-come-home-empty-handed": {},
     };
 
     const anomalyMap = anomalyMapBySlug[slug] || {
